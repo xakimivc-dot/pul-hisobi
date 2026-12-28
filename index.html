@@ -44,11 +44,12 @@ button{background:#6d28d9;color:#fff;border:0;font-weight:700}.seg{display:flex;
       <div class="muted">Jami maqsad</div>
       <div class="goalAmt" id="goalAmt">0 so'm</div>
       <div id="goalDetail" class="muted" style="text-align:left;margin:8px 0"></div>
-      <button onclick="openGoal()">Yana qo'shish</button>
+      <button onclick="openGoal()">Yana qo'shish / kamaytirish</button>
+      <button class="del" style="width:100%;margin-top:8px;padding:11px" onclick="deleteGoal()">Maqsadni o'chirish</button>
     </div>
     <div id="goalBox">
       <input id="goal" type="text" inputmode="numeric" placeholder="Masalan: 3000000">
-      <button onclick="saveGoal()">Maqsadga qo'shish</button>
+      <div class="seg"><button onclick="saveGoal()">Qo'shish +</button><button onclick="reduceGoal()">Kamaytirish −</button></div>
     </div>
     <div class="bar"><i id="prog" style="width:0%"></i></div>
     <p id="goalText" class="muted"></p>
@@ -99,6 +100,8 @@ function save(){localStorage.setItem('pul-hisobi',JSON.stringify(data));render()
 function setType(t){type=t;bIn.classList.toggle('on',t=='in');bOut.classList.toggle('on',t=='out')}
 function saveGoal(){const el=document.getElementById('goal');const v=parseInt(String(el.value).replace(/[^0-9]/g,''),10)||0;if(!v)return alert('Summani raqam bilan yozing, masalan: 6000000');data.goal=(data.goal||0)+v;el.value='';save();closeGoal()}
 function closeGoal(){document.getElementById('goalAmt').textContent=fmt(data.goal||0);document.getElementById('goalBox').classList.add('closed');const gv=document.getElementById('goalView');gv.classList.remove('show');void gv.offsetWidth;gv.classList.add('show')}
+function reduceGoal(){const el=document.getElementById('goal');const v=parseInt(String(el.value).replace(/[^0-9]/g,''),10)||0;if(!v)return alert('Kamaytiradigan summani yozing');data.goal=Math.max(0,(data.goal||0)-v);el.value='';save();closeGoal()}
+function deleteGoal(){if(!confirm('Maqsad o\'chirilsinmi?'))return;data.goal=0;save();document.getElementById('goalView').classList.remove('show');document.getElementById('goalBox').classList.remove('closed')}
 function openGoal(){document.getElementById('goalView').classList.remove('show');document.getElementById('goalBox').classList.remove('closed');document.getElementById('goal').focus()}
 function add(){
   const a=parseInt(String(amt.value).replace(/[^0-9]/g,''),10)||0; if(!a)return alert('Summani kiriting');
