@@ -43,6 +43,7 @@ button{background:#6d28d9;color:#fff;border:0;font-weight:700}.seg{display:flex;
     <div id="goalView">
       <div class="muted">Jami maqsad</div>
       <div class="goalAmt" id="goalAmt">0 so'm</div>
+      <div id="goalDetail" class="muted" style="text-align:left;margin:8px 0"></div>
       <button onclick="openGoal()">Yana qo'shish</button>
     </div>
     <div id="goalBox">
@@ -120,6 +121,7 @@ function render(){
   const lastDay=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
   const daysLeft=Math.max(1,lastDay-now.getDate()+1);
   prog.style.width=data.goal?Math.min(100,Math.max(0,saved/data.goal*100))+'%':'0%';
+  document.getElementById('goalDetail').innerHTML=data.goal?('Yig\'ilgani: <b>'+fmt(saved)+'</b><br>Qolgani: <b>'+fmt(left)+'</b><br>Kuniga o\'rtacha: <b>'+fmt(left/daysLeft)+'</b><br>Oy tugashiga: <b>'+daysLeft+' kun</b>'):'';
   goalText.textContent=data.goal
     ? (left>0?`Jami maqsad: ${fmt(data.goal)}. Yig'ilgani: ${fmt(saved)}. Yana ${fmt(left)} ishlash kerak — kuniga o'rtacha ${fmt(left/daysLeft)} (${daysLeft} kun qoldi).`
               :`Maqsad bajarildi! 🎉 Yig'ilgani: ${fmt(saved)}`)
