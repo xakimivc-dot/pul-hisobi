@@ -33,7 +33,7 @@ button{background:#6d28d9;color:#fff;border:0;font-weight:700}.seg{display:flex;
 
   <div class="card">
     <h2>Oy oxirigacha maqsad</h2>
-    <input id="goal" type="number" inputmode="numeric" placeholder="Masalan: 3000000">
+    <input id="goal" type="text" inputmode="numeric" placeholder="Masalan: 3000000">
     <button onclick="saveGoal()">Maqsadni saqlash</button>
     <div class="bar"><i id="prog" style="width:0%"></i></div>
     <p id="goalText" class="muted"></p>
@@ -45,7 +45,7 @@ button{background:#6d28d9;color:#fff;border:0;font-weight:700}.seg{display:flex;
       <button id="bIn" class="on" onclick="setType('in')">Kirim</button>
       <button id="bOut" onclick="setType('out')">Chiqim</button>
     </div>
-    <input id="amt" type="number" inputmode="numeric" placeholder="Summa (so'm)">
+    <input id="amt" type="text" inputmode="numeric" placeholder="Summa (so'm)">
     <select id="cat">
       <option>Savdo</option><option>Oziq-ovqat</option><option>Transport</option>
       <option>Kommunal</option><option>Telefon/Internet</option><option>Boshqa</option>
@@ -82,9 +82,9 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 date.value=today(); goal.value=data.goal||'';
 function save(){localStorage.setItem('pul-hisobi',JSON.stringify(data));render()}
 function setType(t){type=t;bIn.classList.toggle('on',t=='in');bOut.classList.toggle('on',t=='out')}
-function saveGoal(){data.goal=+goal.value||0;save()}
+function saveGoal(){const v=parseInt(String(document.getElementById('goal').value).replace(/[^0-9]/g,''),10)||0;data.goal=v;document.getElementById('goal').value=v||'';save();alert(v?'Maqsad saqlandi ✅ '+fmt(v):'Maqsadni raqam bilan yozing, masalan: 6000000')}
 function add(){
-  const a=+amt.value; if(!a)return alert('Summani kiriting');
+  const a=parseInt(String(amt.value).replace(/[^0-9]/g,''),10)||0; if(!a)return alert('Summani kiriting');
   data.items.unshift({id:Date.now(),type,amt:a,cat:cat.value,note:note.value,date:date.value||today()});
   amt.value='';note.value='';save();
 }
